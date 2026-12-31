@@ -25,16 +25,7 @@ Each directory name includes its structure count. The table distinguishes the ar
 | BVSE | Fluoride migration screen | 2 | 4 |
 | Final | After structural deduplication | 2 | 2 |
 
-## Reconciling the archived selections
 
-The archived YELLOW lists contain four Alex-MP-20 structures without a current SUN flag and three MP-F structures without fluorine. The affected Alex-MP-20 IDs are 1_gen_103, 1_gen_534, 1_gen_1179 and 1_gen_1293. The MP-F IDs are 2_gen_527, 6_gen_329 and 6_gen_2151. Intersecting each stage with ORANGE gives 668/1,256 YELLOW, 605/1,198 GREEN and 284/639 BLUE entries (Alex-MP-20/MP-F). All 923 BLUE entries pass the current ORANGE filter. The intersections describe existing records only. ALIGNN was not rerun.
-
-## Finding a structure
-
-- ORANGE uses the generated ID as its CIF filename. BLUE contains DFT inputs and NAVY contains the HSE06 input geometries of passing candidates.
-- Identify each DFT calculation by dataset and full candidate_key. Alex-MP-20 group1 and group2 reuse numeric IDs. For example, group1_123_/20 is TmLuF6 and group2_200_/20 is Li2ZrScF8.
-- DFT hull values use the Materials Project reference set with negative distances clipped to zero. Generated candidates were evaluated individually. The Γ-only HSE06 gaps for TmLuF6 and RbCaTmF6 have limited k-point coverage.
-- Bond-valence site energy (BVSE) screening retained entries meeting at least one corresponding 1D, 2D or 3D barrier of LaF3 or PbSnF4. Three Se-containing entries used exploratory parameters. The three matching NaBiF4 structures were represented by MP-F 770. The four leads are computational candidates.
 
 ## Repository layout
 
