@@ -1,59 +1,52 @@
 # First-Principles Screening of Fluoride-Ion Battery Materials
 
-This repository contains crystal structures generated and screened for the discovery of candidate materials for fluoride-ion batteries (FIBs).
+This repository collects MatterGen structures and screening results for solid-state fluoride-ion electrolytes. The two model branches are [Alex-MP-20](alex-mp-20/README.md) and [MP-F](mp-F/README.md).
 
-## Screening Workflow
+[Four relaxed CIFs](structures/final_candidate/)
+
+## Screening workflow
 
 ![Screening workflow](figures/screening_workflow.png)
 
-Candidate structures were generated using MatterGen and subsequently screened through multiple stages based on composition, predicted electronic properties, chemical criteria, oxidation states, and DFT calculations.
+Each directory name includes its structure count. The table distinguishes the archived ALIGNN selections from the subset that also passes the current ORANGE filter.
 
-## Repository Structure
+| Stage | Selection | Alex-MP-20 | MP-F |
+|---|---|---:|---:|
+| RED | All generated structures | 108,000 | 21,600 |
+| SUN | Stable, unique and novel before fluorine selection | 47,911 | 6,158 |
+| ORANGE | F-containing SUN structures, MatterSim energy above hull ≤ 0.10 eV/atom | 2,358 | 6,128 |
+| YELLOW | Archived ALIGNN band gaps ≥ 3.5 eV | 672 | 1,259 |
+| GREEN | Exclude noble gases, radioactive elements, Hg and Tl | 608 | 1,201 |
+| BLUE | DFT inputs after oxidation-state screening and O/H exclusion | 284 | 639 |
+| DFT | Valid Materials Project-compatible GGA/GGA+U hull results | 235 | 630 |
+| DFT | Energy above the MP reference hull ≤ 0.02 eV/atom | 15 | 14 |
+| NAVY | HSE06 band gap ≥ 3.5 eV | 15 | 10 |
+| Practical and elastic screening | Exclude two MoF6 entries and require a positive-definite elastic tensor | 15 | 8 |
+| BVSE | Fluoride migration screen | 2 | 4 |
+| Final | After structural deduplication | 2 | 2 |
 
-```text
-.
-├── alex-mp-20/
-│   ├── README.txt
-│   ├── RED/
-│   ├── ORANGE/
-│   ├── YELLOW/
-│   ├── GREEN/
-│   ├── BLUE/
-│   └── NAVY/
-│
-├── structures/
-│   └── final_candidate/
-│
-├── figures/
-│   └── screening_workflow.png
-│
-└── README.md
-```
+## Reconciling the archived selections
 
-## Methods and Software
+The archived YELLOW lists contain four Alex-MP-20 structures without a current SUN flag and three MP-F structures without fluorine. The affected Alex-MP-20 IDs are 1_gen_103, 1_gen_534, 1_gen_1179 and 1_gen_1293. The MP-F IDs are 2_gen_527, 6_gen_329 and 6_gen_2151. Intersecting each stage with ORANGE gives 668/1,256 YELLOW, 605/1,198 GREEN and 284/639 BLUE entries (Alex-MP-20/MP-F). All 923 BLUE entries pass the current ORANGE filter. The intersections describe existing records only. ALIGNN was not rerun.
 
-The screening workflow employs the following datasets and computational tools:
+## Finding a structure
 
-- **Alex-MP-20**  
-  Used as the source dataset for materials screening.
+- ORANGE uses the generated ID as its CIF filename. BLUE contains DFT inputs and NAVY contains the HSE06 input geometries of passing candidates.
+- Identify each DFT calculation by dataset and full candidate_key. Alex-MP-20 group1 and group2 reuse numeric IDs. For example, group1_123_/20 is TmLuF6 and group2_200_/20 is Li2ZrScF8.
+- DFT hull values use the Materials Project reference set with negative distances clipped to zero. Generated candidates were evaluated individually. The Γ-only HSE06 gaps for TmLuF6 and RbCaTmF6 have limited k-point coverage.
+- Bond-valence site energy (BVSE) screening retained entries meeting at least one corresponding 1D, 2D or 3D barrier of LaF3 or PbSnF4. Three Se-containing entries used exploratory parameters. The three matching NaBiF4 structures were represented by MP-F 770. The four leads are computational candidates.
 
-- **MatterGen**  
-  Used for generative materials exploration.
+## Repository layout
 
-- **MatterSim**  
-  Used for machine-learning-based structural and thermodynamic stability evaluation.
-
-- **ALIGNN (Atomistic Line Graph Neural Network)**  
-  Used for machine-learning-based prediction of electronic band gaps.
-
-- **VASP (Vienna Ab initio Simulation Package)**  
-  Used for density functional theory (DFT) calculations and validation of the screened candidate structures.
-
-Detailed information on each screening stage and the corresponding intermediate structures is provided in [`alex-mp-20/README.md`](alex-mp-20/README.md) and [`mp-F/README.md`](mp-F/README.md).
-
----
+| Directory | Contents |
+|---|---|
+| [alex-mp-20](alex-mp-20/) | Alex-MP-20 screening stages |
+| [mp-F](mp-F/) | MP-F screening stages |
+| [structures](structures/) | Final relaxed structures and candidate identifiers |
+| [figures](figures/) | Screening workflow |
 
 ## References
+
 
 ### MatterGen / Alex-MP-20
 

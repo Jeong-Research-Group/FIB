@@ -1,2 +1,3 @@
-This dataset contains the DFT-relaxed CIF structures of the five final fluoride electrolyte candidates reported in this study.
-The structures are LiNi2F5, CSNaNi3F6, NiF2, KNi2F5, and NaNi2F5.
+Four DFT-relaxed structures used for the BVSE calculations are supplied in final_candidate/.
+Alex-MP-20: Na2SmTmF8 and LiTmZn2F8.
+MP-F: Rb2SbF5 and NaBiF4(ii), represented by candidate 770 in its 12-atom simulation cell.
